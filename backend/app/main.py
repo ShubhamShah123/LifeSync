@@ -368,6 +368,8 @@ Pass: axelrod00712
 """
 @app.post('/auth/login')
 def login(data: LoginRequest):
+	print("---- Login API ----")
+	print(data)
 	try:
 		with get_connection() as connection:
 			with connection.cursor() as cursor:
