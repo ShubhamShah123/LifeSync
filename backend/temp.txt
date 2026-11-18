@@ -1,0 +1,5 @@
+Username: lifesync
+Password: lifesync_dev_password
+Database: lifesync
+Host: localhost
+Port: 5432

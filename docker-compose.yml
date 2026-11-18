@@ -1,0 +1,19 @@
+services:
+  postgres:
+    image: postgres:17
+    container_name: lifesync-postgres
+    restart: unless-stopped
+
+    environment:
+      POSTGRES_DB: lifesync
+      POSTGRES_USER: lifesync
+      POSTGRES_PASSWORD: lifesync_dev_password
+
+    ports:
+      - "5432:5432"
+
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:

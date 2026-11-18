@@ -1,0 +1,13 @@
+{
+  "type": "service_account",
+  "project_id": "lifesync-finance",
+  "private_key_id": "8c3a6c74f85800db2d184ec5dbeaad9c7bdfea2c",
+  "private_key": "-----BEGIN PRIVATE KEY-----\nMIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQC2Ng7a0ziQgs8C\n8J/NJrvkBmG0jxiO7VgUcoNKILIIsXWKuW7DxhWaUyGMosnaXi9FoWmJkyXSUl6z\ngu/YZsUsCQTKneJYbLyUC2FDsAR0ajsvPzMizDwArN6s/ICj5s69C9la5hNTgxbW\nRZvNQhk8N+D82nNonYBjqDzHQ8hBRMxcievtzdXWAKvY2LgICNh/uuPO+8z86dEo\nDi05jvrVCrFof5Yiq1sKOlwuCHLJQ7SuWFif6ixv+tsZEH6fa7P/6lOdNkGXDYzv\nh7/f5MUUE1rlERji/EXf9Z/lGHxrQYWjpIXYoCcfoPJ3UxSxK6/AG1AeJymXzJnR\nO3Byg/erAgMBAAECggEAVla7Jzla3i79hHkcX4txEJVtiq8bhe41BEtWprNjaPcd\nqURAlgewiNXHWepxF0X1xFq9tXDCRSy+rvTmTXY1C66iVJgHfrrXiJbz2az4D2me\n7b5WrrBz5iYDxZhIJGHjqHSK46WNls7Q7WtCbjpZ1szrkSS59uJayd4YHpuhsjro\nQLcIeQ3EBSBK4u7ZNFMVX9q350OCQ/j3BnPLkla5M6udBIYh8VrAYvTKn1VhTN8N\n5xPPMg6rZ4sCIRcVtCtGvb7vlkWYCj72Yp/lFh0ZzilpcN/966pb5OJQLqE7J38S\ncHPfjIUYRO5mZJ+9fZw7VMcw//GslPZ+DbuxZ1brUQKBgQDlw1ut0Z7FtbG2hxmw\nTIcBTCQ53zLCeoqQJhp1gyXNAbfscLJE0zAxQTrSCBB9nwfIlXREpcle+mXBk4dB\nSjOFKeFRWvz9dTu6z8tz3047p7FTrt8C6rhtYizh1hplSVeE8x2qbl/P+nMhlH6H\nghYwYyOw1LXxGcdWt5NlFvOJ3wKBgQDLBJ5UqgXmzSjr9fq/GIKibx+xUrspm9n6\nXSdSsW3ht2MNpLIs7U8xhSjHMz2tffy4Ogyq9A/XanulVYPGlIoeLOS99Te/KZfp\nbJCGczkzxwERqZAOt9iuX0wWvI9x9KNFsXsArGCEb5j9XFMsgdHw2qm4lfAzzfnD\nEtll9sYjtQKBgD09gOYnhSY1c5SvFc3D2Agkf1Ndhm4Hs38QaOUBe8XUu20t7JYj\npCi8tizdMWgKR0zTaRYTCkVigFTEObzRRkIsE35Xvi7gXHdCg3vy/SsxWzZu2cox\nPc8J5+SZ6JcuoUEye6m9mZQZsS42IjOEHN3wzsaHK6eDs3oNnB/JqkgJAoGBALm9\n5/4d8HhRi/cWfesISbzDXoOl5YcUCEJ/p9KIcrfoSL/axwlDtQjhg4V85BkvA2Cp\n+50M3tF/otCJhJ7Sl+szt7Pz/qTvMQVnRnM8SEGO+PNn510P5zbiCYNj0Pm5kQfa\ncWcUTtncIGTta0t1Gtb5t/4hcDp1YOWRAUXAmVdhAoGAAmBShJ1JRVP0egVNYMyF\n7Z+wuRnfpCPhq/T7Nc8oIVgtnf18j5DGCe/0mpbRE8bgRCX9oj8rsIolEZFiSVN/\ni0uzDzGreLiTTMOJha9xD+G0NcVO/ohWpWTG4v8r2Y3/Ayw5NmQbn25tGK8jIH1W\nCsWofYNV4bjGgRCK9LhPV48=\n-----END PRIVATE KEY-----\n",
+  "client_email": "lifesync-finance@lifesync-finance.iam.gserviceaccount.com",
+  "client_id": "110951882106199746601",
+  "auth_uri": "https://accounts.google.com/o/oauth2/auth",
+  "token_uri": "https://oauth2.googleapis.com/token",
+  "auth_provider_x509_cert_url": "https://www.googleapis.com/oauth2/v1/certs",
+  "client_x509_cert_url": "https://www.googleapis.com/robot/v1/metadata/x509/lifesync-finance%40lifesync-finance.iam.gserviceaccount.com",
+  "universe_domain": "googleapis.com"
+}
