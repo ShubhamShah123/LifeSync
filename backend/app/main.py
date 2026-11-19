@@ -1051,3 +1051,4 @@ def get_streak_data():
 				"message": "Something went wrong"
 			}
 		)
+	
