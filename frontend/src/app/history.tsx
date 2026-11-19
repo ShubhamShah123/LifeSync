@@ -98,7 +98,7 @@ export default function WorkoutHistory() {
       if (!groups[monthKey]) groups[monthKey] = [];
       groups[monthKey].push(entry);
     });
-    console.log("Groups:\n",groups)
+    // console.log("Groups:\n",groups)
     return Object.entries(groups).map(([month, entries]) => ({
       month,
       entries,
@@ -108,7 +108,7 @@ export default function WorkoutHistory() {
 
   const handleEntryPress = (h_key: string) => {
     router.push(`/workout-report/${h_key}`);
-    console.log("Hisotyr CLicked: ", h_key)
+    // console.log("Hisotyr CLicked: ", h_key)
   };
 
   const LoadingSpinner = () => (

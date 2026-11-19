@@ -150,21 +150,21 @@ export default function WorkoutTracker() {
         const weekNumber = await AsyncStorage.getItem("weekNum");
         const cachedSchedule = await AsyncStorage.getItem("workoutSchedule");
 
-        console.log(
-          weekNumber
-            ? `[+] Week number found: ${weekNumber}`
-            : "[-] No Week set.",
-        );
+        // console.log(
+        //   weekNumber
+        //     ? `[+] Week number found: ${weekNumber}`
+        //     : "[-] No Week set.",
+        // );
 
         // 1. Check local storage first
         if (cachedSchedule) {
-          console.log("[+] Populating from local storage.");
+          // console.log("[+] Populating from local storage.");
           applySchedule(JSON.parse(cachedSchedule), weekNumber);
           return;
         }
 
         // 2. Nothing in local storage → fetch from server
-        console.log("[-] No local schedule found. Sending request to server.");
+        // console.log("[-] No local schedule found. Sending request to server.");
 
         const request = await fetch(workout_schedule_url);
         const resp = await request.json();
@@ -235,7 +235,7 @@ export default function WorkoutTracker() {
 
   const handleUpdateProgress = () => {
     console.log("Update progress clicked!");
-    console.log("Current Date: ", currDate)
+    // console.log("Current Date: ", currDate)
     router.push('/daily-check')
   };
 
@@ -243,7 +243,7 @@ export default function WorkoutTracker() {
   const handleSetWeek = () => {
     if (!dropdownWeek) return;
     const weekNumber = dropdownWeek.replace(/\D/g, "");
-    console.log("Set week:", weekNumber);
+    // console.log("Set week:", weekNumber);
 
     setSelectedWeek(dropdownWeek); // applies the week → list updates
     setPendingWeek(null); // nothing pending anymore
@@ -262,8 +262,8 @@ export default function WorkoutTracker() {
     const exercise = currentWeekData[selectedDay];
     if (!exercise) return;
     AsyncStorage.setItem("exerciseId", exercise.id);
-    console.log("exKey:", exercise.exKey);
-    console.log(exercise);
+    // console.log("exKey:", exercise.exKey);
+    // console.log(exercise);
     router.push(`/workout-session/${exercise.exKey}`);
   };
 

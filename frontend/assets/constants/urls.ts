@@ -1,7 +1,9 @@
-export const url = "http://10.135.197.36:8000";
+// export const url = "http://10.135.197.36:8000";
+export const url = "https://lifesync-production-1e0e5f69.up.railway.app"
 
 export const login_url = url + "/auth/login"
 export const signup_url = url + "/auth/signup"
+export const get_profile_url = url + "/user-profile?"
 
 export const meals_schedule_url = url + "/nutrition-schedule"
 export const meal_details_url = url + "/nutrition-details/"

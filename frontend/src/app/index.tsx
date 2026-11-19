@@ -51,14 +51,15 @@ export default function Login() {
 
   useEffect(() => {
     const checkLoginStatus = async () => {
-      console.log("Checking login status function.");
+      // console.log("Checking login status function.");
       let userId = await AsyncStorage.getItem("userId")
       if (userId) {
-        console.log("[+] User ID found. Success logged in.")
+        // console.log("[+] User ID found. Success logged in.")
         router.replace('/home')
       }
       else{
         console.log("[-] User ID Not found. Login again.")
+        router.replace('/')
       }
     };
     checkLoginStatus();
@@ -82,14 +83,15 @@ export default function Login() {
       })
 
       const resp = await request.json()
-      console.log(resp)
-      console.log(resp.user.id)
+      // console.log(resp)
+      // console.log(resp.user.id)
       setResponseModal({ visible: true, message: resp.message })
       await AsyncStorage.setItem("userId", resp.user.id);
-      console.log("[+] user Id set.")
+      // console.log("[+] user Id set.")
       router.replace('/home')
     } catch (error) {
       console.log("ERROR: ")
+      console.log(error)
 
     }
     setIsLoading(false);

@@ -1,21 +1,20 @@
 import {
+  Alert,
+  Modal,
+  Pressable,
   StatusBar,
   StyleSheet,
   Text,
   TouchableOpacity,
   View,
-  BackHandler
+  BackHandler,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 
 import { router } from "expo-router";
 import { useEffect, useState } from "react";
-
-// -----------------------------------------------------------------------
-// Home screen — shown after successful login
-// Each feature gets its own accent color for quick visual recognition
-// -----------------------------------------------------------------------
 
 const menuItems = [
   {
@@ -23,8 +22,8 @@ const menuItems = [
     label: "Grocery List",
     subtitle: "Plan and track what you need",
     icon: "cart-outline" as const,
-    route: "/grocery-list",
-    accent: "#34D399", // emerald
+    route: "/under-construction",
+    accent: "#34D399",
     tint: "rgba(52,211,153,0.12)",
   },
   {
@@ -33,7 +32,7 @@ const menuItems = [
     subtitle: "Keep an eye on your spending",
     icon: "wallet-outline" as const,
     route: "/finance-tracker",
-    accent: "#FBBF24", // amber
+    accent: "#FBBF24",
     tint: "rgba(251,191,36,0.12)",
   },
   {
@@ -42,7 +41,7 @@ const menuItems = [
     subtitle: "Log your sessions and progress",
     icon: "barbell-outline" as const,
     route: "/workout-tracker",
-    accent: "#818CF8", // indigo
+    accent: "#818CF8",
     tint: "rgba(129,140,248,0.12)",
   },
   {
@@ -53,7 +52,7 @@ const menuItems = [
     route: "/nutrition-tracker",
     accent: "#FB7185",
     tint: "rgba(251,113,133,0.12)",
-  }
+  },
 ] as const;
 
 const getGreeting = () => {
@@ -64,6 +63,8 @@ const getGreeting = () => {
 };
 
 export default function Home() {
+  const [menuVisible, setMenuVisible] = useState(false);
+
   useEffect(() => {
     const backHandler = BackHandler.addEventListener(
       "hardwareBackPress",
@@ -74,6 +75,33 @@ export default function Home() {
     );
     return () => backHandler.remove();
   }, []);
+
+  const handleProfile = () => {
+    setMenuVisible(false);
+    // console.log("Profile button is clicked");
+    router.push("/profile");
+  };
+
+  const handleLogout = () => {
+    setMenuVisible(false);
+    Alert.alert("Log out", "Are you sure you want to log out?", [
+      { text: "Cancel", style: "cancel" },
+      {
+        text: "Log out",
+        style: "destructive",
+        onPress: async () => {
+          try {
+            await AsyncStorage.removeItem("userId");
+          } catch (e) {
+            console.error("Failed to remove userId", e);
+          }
+          // replace so the user can't navigate back to Home
+          router.replace("/");
+        },
+      },
+    ]);
+  };
+
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: "#0B0C10" }}>
       <StatusBar barStyle="light-content" />
@@ -84,7 +112,65 @@ export default function Home() {
             <Text style={styles.greeting}>{getGreeting()}</Text>
             <Text style={styles.title}>Let's get started</Text>
           </View>
+
+          <TouchableOpacity
+            style={styles.menuBtn}
+            activeOpacity={0.8}
+            onPress={() => setMenuVisible(true)}
+            accessibilityLabel="Open menu"
+          >
+            <Ionicons name="menu-outline" size={24} color="#fff" />
+          </TouchableOpacity>
         </View>
+
+        {/* Dropdown menu */}
+        <Modal
+          visible={menuVisible}
+          transparent
+          animationType="fade"
+          statusBarTranslucent
+          onRequestClose={() => setMenuVisible(false)}
+        >
+          {/* Tap anywhere outside to close */}
+          <Pressable
+            style={styles.overlay}
+            onPress={() => setMenuVisible(false)}
+          >
+            <SafeAreaView edges={["top"]} style={styles.dropdownAnchor}>
+              <View style={styles.dropdown}>
+                <TouchableOpacity
+                  style={styles.dropdownItem}
+                  activeOpacity={0.7}
+                  onPress={handleProfile}
+                >
+                  <Ionicons
+                    name="person-outline"
+                    size={18}
+                    color="#818CF8"
+                  />
+                  <Text style={styles.dropdownText}>Profile</Text>
+                </TouchableOpacity>
+
+                <View style={styles.dropdownDivider} />
+
+                <TouchableOpacity
+                  style={styles.dropdownItem}
+                  activeOpacity={0.7}
+                  onPress={handleLogout}
+                >
+                  <Ionicons
+                    name="log-out-outline"
+                    size={18}
+                    color="#FB7185"
+                  />
+                  <Text style={[styles.dropdownText, { color: "#FB7185" }]}>
+                    Log out
+                  </Text>
+                </TouchableOpacity>
+              </View>
+            </SafeAreaView>
+          </Pressable>
+        </Modal>
 
         {/* Section label */}
         <Text style={styles.sectionLabel}>YOUR SPACES</Text>
@@ -156,24 +242,60 @@ const styles = StyleSheet.create({
     color: "#fff",
     letterSpacing: -0.5,
   },
-  avatar: {
+  menuBtn: {
     width: 46,
     height: 46,
     borderRadius: 23,
-    backgroundColor: "#6366F1",
+    backgroundColor: "#15171D",
+    borderWidth: 1,
+    borderColor: "#22242C",
     alignItems: "center",
     justifyContent: "center",
-    shadowColor: "#6366F1",
+  },
+
+  /* Dropdown */
+  overlay: {
+    flex: 1,
+    backgroundColor: "rgba(0,0,0,0.35)",
+  },
+  dropdownAnchor: {
+    // matches container padding (24) + marginTop (20) so the menu sits
+    // just under the hamburger button, right-aligned
+    alignItems: "flex-end",
+    paddingRight: 24,
+    paddingTop: 20 + 24 + 46 + 8,
+  },
+  dropdown: {
+    minWidth: 160,
+    backgroundColor: "#15171D",
+    borderRadius: 14,
+    borderWidth: 1,
+    borderColor: "#22242C",
+    paddingVertical: 6,
+    shadowColor: "#000",
     shadowOpacity: 0.4,
-    shadowRadius: 10,
-    shadowOffset: { width: 0, height: 4 },
-    elevation: 4,
+    shadowRadius: 12,
+    shadowOffset: { width: 0, height: 6 },
+    elevation: 8,
   },
-  avatarText: {
-    color: "#fff",
+  dropdownItem: {
+    flexDirection: "row",
+    alignItems: "center",
+    paddingVertical: 12,
+    paddingHorizontal: 16,
+    gap: 12,
+  },
+  dropdownText: {
     fontSize: 15,
-    fontWeight: "700",
+    fontWeight: "600",
+    color: "#fff",
   },
+  dropdownDivider: {
+    height: 1,
+    backgroundColor: "#22242C",
+    marginHorizontal: 12,
+  },
+
   sectionLabel: {
     fontSize: 12,
     fontWeight: "700",

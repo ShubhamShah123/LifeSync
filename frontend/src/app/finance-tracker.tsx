@@ -72,8 +72,8 @@ const formatDate = (d: Date) =>
 // Adjust this to match whatever format your backend expects.
 // Currently: "2026-09-13"
 const toApiDateString = (d: Date) => {
-  console.log("[+]toApiDateString function call.")
-  console.log("[+]Before: ", d)
+  // console.log("[+]toApiDateString function call.")
+  // console.log("[+]Before: ", d)
   const year = d.getFullYear();
   const month = String(d.getMonth() + 1).padStart(2, "0");
   const day = String(d.getDate()).padStart(2, "0");

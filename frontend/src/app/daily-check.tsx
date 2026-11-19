@@ -103,7 +103,7 @@ export default function DailyCheck() {
   const loadDailyCheck = async () => {
     try {
       const url = `${get_daily_check_in_url}query_date=${encodeURIComponent(today)}`;
-      console.log(url);
+      // console.log(url);
 
       const request = await fetch(url);
       const resp = await request.json();
@@ -194,7 +194,7 @@ export default function DailyCheck() {
     };
 
     setIsSaving(false);
-    console.log(to_send_data);
+    // console.log(to_send_data);
     Toast.show({ type: "success", text1: "Daily check still working!" });
     try {
       const request = await fetch(upload_daily_check_url, {
@@ -203,7 +203,7 @@ export default function DailyCheck() {
         body: JSON.stringify(to_send_data),
       });
       const resp = await request.json();
-      console.log(resp);
+      // console.log(resp);
 
       Toast.show({ type: "success", text1: resp["status"] });
       setIsSaving(false);

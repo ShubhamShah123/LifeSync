@@ -170,7 +170,7 @@ export default function WorkoutSession() {
     const date = new Date();
     const formattedDate = date.toLocaleDateString("en-CA");
     setIsLoading(true);
-    console.log("Formatted Date: ", formattedDate);
+    // console.log("Formatted Date: ", formattedDate);
     const log = Object.fromEntries(
       orderedKeys.map((key) => [
         sessionData.details[key].exName,
@@ -193,10 +193,10 @@ export default function WorkoutSession() {
       day_of_week: dayOfWeek,
       weekNumber: weekNum,
     };
-    console.log("SessionData: \n", sessionData);
-    console.log("To Send Data: \n", to_send_data);
-    console.log("ID: ", id);
-    console.log("Exercise ID: ", exerciseId);
+    // console.log("SessionData: \n", sessionData);
+    // console.log("To Send Data: \n", to_send_data);
+    // console.log("ID: ", id);
+    // console.log("Exercise ID: ", exerciseId);
     setIsLoading(false)
     try {
       const request = await fetch(upload_session_url,{
@@ -208,12 +208,13 @@ export default function WorkoutSession() {
       })
 
       const resp = await request.json()
-      console.log(resp)
+      // console.log(resp)
       
       Toast.show({
         type: "success", // 'success' | 'error' | 'info'
         text1: resp['status'],
       });
+    AsyncStorage.setItem("streak", String(resp['streak']));
     setIsLoading(false);
     router.replace("/home");
 
@@ -226,7 +227,7 @@ export default function WorkoutSession() {
     }
 
     
-    // goBack();
+    goBack();
   };
 
   // Loading Spinner Modal

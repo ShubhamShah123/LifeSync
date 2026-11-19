@@ -80,7 +80,7 @@ export default function NutritionTracker() {
   // Function: Handle tapping a day card
   const openDay = (item: MealDay) => {
     // TODO: navigate to a day-detail screen, e.g.:
-    console.log("Tapped:", item.day, item.id);
+    // console.log("Tapped:", item.day, item.id);
     router.push(`/nutrition-details/${item.id}`)
 
   };

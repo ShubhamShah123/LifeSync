@@ -1,4 +1,4 @@
-from datetime import datetime, timezone
+from datetime import datetime, timezone, date
 
 from fastapi import Depends, FastAPI, status, Request, HTTPException
 from fastapi.responses import JSONResponse
@@ -865,12 +865,17 @@ async def upload_session(req: Request):
 			hKey = hItem.key()
 		hUpdateResult = db.child('history').child(hKey).update({'sessionId': sessData['name']})
 		if hUpdateResult:
+			count = db.child('streak').get().val()
+			db.update({'streak': count + 1})
+			db.update({'last_streak_update': date.today().isoformat()})
+			new_count = db.child('streak').get().val()
 			return JSONResponse(
 				status_code=status.HTTP_201_CREATED,
 				content={
 					"status": "Successfully added the session data and updated in the history.",
 					"status_code": 201,
-					"data": sessData['name']
+					"data": sessData['name'],
+					"streak": new_count
 				}
 			)
 		else:
@@ -976,4 +981,71 @@ async def upload_daily_check_in(req: Request):
 					"data": []
 				}
 			)
-	
+
+@app.get('/user-profile')
+def get_user_profile(req: Request):	
+	print("--- get user profile ----")
+	userId = req.query_params.get('userId')
+	print("[+] user id: ", userId)
+	try:
+		with get_connection() as connection:
+			with connection.cursor() as cursor:
+
+				cursor.execute(
+					"""
+					SELECT email, is_active, is_verified
+					FROM users
+					WHERE id = %s
+					""",
+					(userId,)
+				)
+
+				user = cursor.fetchone()
+
+		# User doesn't exist
+		if not user:
+			return JSONResponse(
+				status_code=status.HTTP_401_UNAUTHORIZED,
+				content={
+					"message": "Invalid email or password",
+					"status_code": 401,
+				}
+			)
+		else:
+			return JSONResponse(
+				status_code=status.HTTP_200_OK,
+				content={
+					"message": "Got the user profile!",
+					"status_code": 200,
+					"data": [
+						{
+							"email": user[0],
+							"is_active": user[1],
+							"is_verified": user[2],
+						}
+					]
+				}
+			)	
+
+	except Exception as e:
+		print("[-] Error:", e)
+
+		return JSONResponse(
+			status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+			content={
+				"message": "Something went wrong"
+			}
+		)
+
+@app.get('/streak-data')
+def get_streak_data():
+	print("streak data")
+	count = db.child('streak').get().val()
+	print(count, type(count))
+	db.update({'streak': count + 1})
+	return JSONResponse(
+			status_code=status.HTTP_200_OK,
+			content={
+				"message": "Something went wrong"
+			}
+		)
