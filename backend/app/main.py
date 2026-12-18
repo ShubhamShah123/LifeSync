@@ -16,20 +16,22 @@ import secrets
 import uuid
 import pyrebase
 import calendar as cal
+import os, json
 
 from google.oauth2 import service_account
 from googleapiclient.discovery import build
 from googleapiclient.errors import HttpError
 
 SCOPES = ["https://www.googleapis.com/auth/spreadsheets"]
-SERVICE_ACCOUNT_FILE = "lifesync-finance-8c3a6c74f858.json"
+SERVICE_ACCOUNT_INFO = json.loads(os.getenv("GOOGLE_SERVICE_ACCOUNT_JSON"))
+
+SPREADSHEET_ID = os.getenv("GOOGLE_SPREADSHEET_ID")
 
 credentials = service_account.Credentials.from_service_account_file(
-		SERVICE_ACCOUNT_FILE,
+		SERVICE_ACCOUNT_INFO,
 		scopes=SCOPES
 	)
 
-SPREADSHEET_ID = '1B1NJXkAavtoY1dn_d2NcFZwmZqcx_qusUhk-xzj9p0o'
 
 service = build('sheets', 'v4', credentials=credentials)
 sheet = service.spreadsheets()
