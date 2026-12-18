@@ -23,6 +23,7 @@ from googleapiclient.discovery import build
 from googleapiclient.errors import HttpError
 
 SCOPES = ["https://www.googleapis.com/auth/spreadsheets"]
+
 SERVICE_ACCOUNT_INFO_RAW = os.getenv("GOOGLE_SERVICE_ACCOUNT_JSON")
 SERVICE_ACCOUNT_INFO = (
     json.loads(SERVICE_ACCOUNT_INFO_RAW)
@@ -33,7 +34,7 @@ SERVICE_ACCOUNT_INFO = (
 
 SPREADSHEET_ID = os.getenv("GOOGLE_SPREADSHEET_ID")
 
-credentials = service_account.Credentials.from_service_account_file(
+credentials = service_account.Credentials.from_service_account_info(
 		SERVICE_ACCOUNT_INFO,
 		scopes=SCOPES
 	)
